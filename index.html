@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <meta charset="utf-8">
 
@@ -7,7 +8,7 @@
   <meta property="og:title" content="360Semantics"/>
   <meta property="og:description" content="Probing CLIP's Comprehension of 360-Degree Textual and Visual Semantics"/>
   <meta property="og:url" content="https://littlewhitesea.github.io/360Semantics.github.io/"/>
-  <meta property="og:image" content="static/images/teaser7.png" />
+  <meta property="og:image" content="static/images/teaser7.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
 
@@ -21,13 +22,15 @@
 
   <title>360Semantics</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -40,290 +43,648 @@
       }
     };
   </script>
+
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
   <script defer src="static/js/fontawesome.all.min.js"></script>
   <script src="static/js/bulma-carousel.min.js"></script>
   <script src="static/js/bulma-slider.min.js"></script>
   <script src="static/js/index.js"></script>
+
+
+  <!-- ========================================== -->
+  <!-- More Works CSS                             -->
+  <!-- ========================================== -->
+
+  <style>
+    .semantics-works {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      margin: 0 auto -38px;
+      width: min(93%, 1170px);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    .semantics-works details {
+      position: relative;
+      pointer-events: auto;
+      font: 500 .9rem/1.65 Inter, 'Noto Sans', Arial, sans-serif;
+    }
+
+    .semantics-works summary {
+      display: flex;
+      align-items: center;
+      gap: .42rem;
+      padding: 0 .75rem;
+      min-height: 44px;
+      margin-right: -.75rem;
+      list-style: none;
+      background: #fff;
+      border-radius: 10px;
+      color: #344256;
+      cursor: pointer;
+    }
+
+    .semantics-works summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .semantics-works summary:hover,
+    .semantics-works details[open] summary {
+      color: #235cc6;
+    }
+
+    .semantics-works summary svg {
+      width: 1rem;
+      height: 1.18em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .semantics-works details[open] summary svg:last-child {
+      transform: rotate(180deg);
+    }
+
+    .semantics-works-list {
+      position: absolute;
+      top: calc(100% + 2px);
+      right: 0;
+      width: min(15.75rem, 91vw);
+      max-height: calc(100vh - 72px);
+      max-height: calc(100dvh - 72px);
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid #dfe5ef;
+      border-radius: 12px;
+      padding: .45rem;
+      box-shadow: 0 8px 28px #1d35531a;
+    }
+
+    .semantics-works-list a {
+      display: block;
+      padding: .65rem .85rem;
+      border-radius: 7px;
+      font-weight: 600;
+      color: #235cc6;
+      text-decoration: none;
+    }
+
+    .semantics-works-list a:hover,
+    .semantics-works-list a:focus-visible {
+      background: #f6f8fc;
+    }
+
+    .semantics-works-list small {
+      display: block;
+      color: #56667d;
+      font-size: .82rem;
+      font-weight: 400;
+    }
+
+    .semantics-works :focus-visible {
+      outline: 2px solid #538dff;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 760px) {
+      .semantics-works {
+        height: 54px;
+        margin-bottom: -36px;
+      }
+
+      .semantics-works summary {
+        margin-right: 0;
+        padding: 0 .4rem;
+      }
+    }
+  </style>
+
 </head>
+
 
 <body>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
+  <!-- ========================================== -->
+  <!-- More Works Dropdown                        -->
+  <!-- ========================================== -->
 
-          <h1 class="title is-1 publication-title">
-            Probing CLIP's Comprehension of 360-Degree Textual and Visual Semantics
-          </h1>
+  <nav class="semantics-works" aria-label="Related research">
 
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <a href="https://littlewhitesea.github.io/" target="_blank">Hai Wang</a><sup>1</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://xiao-chen-yang.github.io/" target="_blank">Xiaochen Yang</a><sup>2</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://researchportal.bath.ac.uk/en/persons/mingzhi-dong/" target="_blank">Mingzhi Dong</a><sup>3</sup>,
-            </span>
-            <span class="author-block">
-              <a href="https://www.homepages.ucl.ac.uk/~ucakjxu/" target="_blank">Jing-Hao Xue</a><sup>1</sup>
-            </span>
-          </div>
+    <details>
 
-          <div class="is-size-5 publication-authors">
-            <span class="author-block">
-              <sup>1</sup>University College London,
-              <sup>2</sup>University of Glasgow,
-              <sup>3</sup>University of Bath
-            </span>
-          </div>
+      <summary>
 
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.4"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.4"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.4"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.4"/>
+        </svg>
+
+        More Works
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+
+      </summary>
+
+
+      <div class="semantics-works-list">
+
+        <a href="https://littlewhitesea.github.io/360FST.github.io/">
+          360FST
+          <small>Stylized panorama generation</small>
+        </a>
+
+        <a href="https://littlewhitesea.github.io/360PanT.github.io/">
+          360PanT
+          <small>Panorama translation</small>
+        </a>
+
+        <a href="https://littlewhitesea.github.io/stitchdiffusion.github.io/">
+          StitchDiffusion
+          <small>Panorama generation</small>
+        </a>
+
+      </div>
+
+    </details>
+
+  </nav>
+
+
+  <!-- More Works JavaScript -->
+
+  <script>
+    (() => {
+      const works = document.querySelector('.semantics-works details');
+
+      // Close the dropdown when clicking outside
+      document.addEventListener('click', event => {
+        if (
+          !works.contains(event.target) ||
+          event.target.closest('.semantics-works-list a')
+        ) {
+          works.open = false;
+        }
+      });
+
+      // Close the dropdown with the Escape key
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && works.open) {
+          works.open = false;
+          works.querySelector('summary').focus();
+        }
+      });
+
+      // Close the dropdown when focus moves outside
+      document.addEventListener('focusin', event => {
+        if (!works.contains(event.target)) {
+          works.open = false;
+        }
+      });
+    })();
+  </script>
+
+  <!-- End More Works -->
+
+
+  <!-- ========================================== -->
+  <!-- Paper Title and Authors                    -->
+  <!-- ========================================== -->
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
           <div class="column has-text-centered">
-            <div class="publication-links">
 
-              <span class="link-block">
-                <a href="https://arxiv.org/pdf/2604.24642" target="_blank"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
+            <h1 class="title is-1 publication-title">
+              Probing CLIP's Comprehension of 360-Degree Textual and Visual Semantics
+            </h1>
+
+
+            <!-- Paper Authors -->
+
+            <div class="is-size-5 publication-authors">
+
+              <span class="author-block">
+                <a href="https://littlewhitesea.github.io/"
+                   target="_blank">Hai Wang</a><sup>1</sup>,
               </span>
 
-              <span class="link-block">
-                <a href="https://github.com/littlewhitesea/360Semantics" target="_blank"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                </a>
+              <span class="author-block">
+                <a href="https://xiao-chen-yang.github.io/"
+                   target="_blank">Xiaochen Yang</a><sup>2</sup>,
               </span>
 
-              <span class="link-block">
-                <a href="https://arxiv.org/abs/2604.24642" target="_blank"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
+              <span class="author-block">
+                <a href="https://researchportal.bath.ac.uk/en/persons/mingzhi-dong/"
+                   target="_blank">Mingzhi Dong</a><sup>3</sup>,
               </span>
+
+              <span class="author-block">
+                <a href="https://www.homepages.ucl.ac.uk/~ucakjxu/"
+                   target="_blank">Jing-Hao Xue</a><sup>1</sup>
+              </span>
+
+            </div>
+
+
+            <!-- Affiliations -->
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <sup>1</sup>University College London,
+                <sup>2</sup>University of Glasgow,
+                <sup>3</sup>University of Bath
+              </span>
+            </div>
+
+
+            <!-- Publication Links -->
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+
+                <!-- Paper PDF link -->
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2604.24642"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
+                    <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+
+                    <span>Paper</span>
+
+                  </a>
+                </span>
+
+
+                <!-- GitHub link -->
+
+                <span class="link-block">
+                  <a href="https://github.com/littlewhitesea/360Semantics"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+
+                    <span>Code</span>
+
+                  </a>
+                </span>
+
+
+                <!-- arXiv abstract link -->
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2604.24642"
+                     target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+
+                    <span>arXiv</span>
+
+                  </a>
+                </span>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End Paper Title and Authors -->
+
+
+  <!-- ========================================== -->
+  <!-- Motivation and Research Question           -->
+  <!-- ========================================== -->
+
+  <section class="section section-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-fullwidth">
+
+          <h2 class="title is-3">
+            Motivation and Research Question
+          </h2>
+
+
+          <div class="project-figure has-text-centered">
+
+            <img src="static/images/teaser7.png"
+                 alt="Comparison between 360-degree panoramic and perspective image-text pairs"/>
+
+            <p class="figure-caption">
+              Comparison between 360-degree panoramic image-text pairs and conventional perspective image-text pairs.
+            </p>
+
+          </div>
+
+
+          <p class="content has-text-centered">
+            <strong>Motivation:</strong>
+            360-degree panoramic image-text pairs exhibit distinct semantic attributes in both textual and visual modalities,
+            compared to perspective image-text pairs. Textually, prompts for 360-degree panoramic images often include explicit
+            360-degree panoramic format identifiers such as <em>“a 360 degree view of”</em> or <em>“360 photo”</em>, which convey
+            what we define as <em>360-degree textual semantics</em>. Visually, 360-degree panoramic images capture a complete
+            spherical field of view (360&deg; &times; 180&deg;), which results in inherent semantic invariance under horizontal
+            circular shifts; the scene content remains identical despite rotation. We term this invariant semantics
+            <em>360-degree visual semantics</em>.
+          </p>
+
+
+          <p class="content has-text-centered highlight-finding">
+            <strong>Research Question:</strong>
+            To what extent can standard CLIP models, predominantly trained on perspective image-text pairs, comprehend the
+            distinct semantics inherent in 360-degree panoramic image-text pairs?
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End Motivation -->
+
+
+  <!-- ========================================== -->
+  <!-- 360-Degree Textual Semantics               -->
+  <!-- ========================================== -->
+
+  <section class="section section-white">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-fullwidth">
+
+          <h2 class="title is-3">
+            Probing Understanding of 360-Degree Textual Semantics
+          </h2>
+
+
+          <div class="project-figure has-text-centered">
+
+            <img src="static/images/framework_CLIP_keyword6.png"
+                 alt="Probing understanding of 360-degree textual semantics"/>
+
+            <p class="figure-caption">
+              Overview of our framework to evaluate CLIP models’ understanding of 360-degree textual semantics.
+              The format cue <em>V<sup>*</sup></em> is a keyword explicitly identifying the 360-degree panoramic image format
+              (e.g., “<em>360 panorama</em>”, “<em>360 photo</em>”), while <em>U<sup>*</sup></em> is a generic cue
+              (e.g., “<em>photo</em>”, “<em>image</em>”) that lacks specific 360-degree panoramic format information.
+            </p>
+
+          </div>
+
+
+          <!-- Statistical Hypothesis Test -->
+
+          <div class="has-text-centered">
+            <div class="formula-box">
+
+              <strong>Statistical hypothesis test:</strong>
+
+              <br>
+
+              <em>H<sub>0</sub></em>:
+              <em>s</em> − <em>s</em><sup>u</sup> &le; 0.
 
             </div>
           </div>
 
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
+          <!-- Finding -->
 
-<!-- Motivation -->
-<section class="section section-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-fullwidth">
-
-        <h2 class="title is-3">Motivation and Research Question</h2>
-
-        <div class="project-figure has-text-centered">
-          <img src="static/images/teaser7.png"
-               alt="Comparison between 360-degree panoramic and perspective image-text pairs"/>
-          <p class="figure-caption">
-            Comparison between 360-degree panoramic image-text pairs and conventional perspective image-text pairs.
+          <p class="content has-text-centered highlight-finding">
+            <strong>Finding:</strong>
+            CLIP models can comprehend 360-degree textual semantics.
           </p>
+
         </div>
-
-        <p class="content has-text-centered">
-          <strong>Motivation:</strong>
-          360-degree panoramic image-text pairs exhibit distinct semantic attributes in both textual and visual modalities,
-          compared to perspective image-text pairs. Textually, prompts for 360-degree panoramic images often include explicit
-          360-degree panoramic format identifiers such as <em>“a 360 degree view of”</em> or <em>“360 photo”</em>, which convey
-          what we define as <em>360-degree textual semantics</em>. Visually, 360-degree panoramic images capture a complete
-          spherical field of view (360&deg; &times; 180&deg;), which results in inherent semantic invariance under horizontal
-          circular shifts; the scene content remains identical despite rotation. We term this invariant semantics
-          <em>360-degree visual semantics</em>.
-        </p>
-
-        <p class="content has-text-centered highlight-finding">
-          <strong>Research Question:</strong>
-          To what extent can standard CLIP models, predominantly trained on perspective image-text pairs, comprehend the
-          distinct semantics inherent in 360-degree panoramic image-text pairs?
-        </p>
-
       </div>
     </div>
-  </div>
-</section>
-<!-- End Motivation -->
+  </section>
+
+  <!-- End Textual Semantics -->
 
 
-<!-- Textual -->
-<section class="section section-white">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-fullwidth">
+  <!-- ========================================== -->
+  <!-- 360-Degree Visual Semantics                -->
+  <!-- ========================================== -->
 
-        <h2 class="title is-3">Probing Understanding of 360-Degree Textual Semantics</h2>
+  <section class="section section-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-fullwidth">
 
-        <div class="project-figure has-text-centered">
-          <img src="static/images/framework_CLIP_keyword6.png"
-               alt="Probing understanding of 360-degree textual semantics"/>
-          <p class="figure-caption">
-            Overview of our framework to evaluate CLIP models’ understanding of 360-degree textual semantics.
-            The format cue <em>V<sup>*</sup></em> is a keyword explicitly identifying the 360-degree panoramic image format
-            (e.g., “<em>360 panorama</em>”, “<em>360 photo</em>”), while <em>U<sup>*</sup></em> is a generic cue
-            (e.g., “<em>photo</em>”, “<em>image</em>”) that lacks specific 360-degree panoramic format information.
+          <h2 class="title is-3">
+            Probing Understanding of 360-Degree Visual Semantics
+          </h2>
+
+
+          <div class="project-figure has-text-centered">
+
+            <img src="static/images/framework_CLIP_swap_360_v4.png"
+                 alt="Probing understanding of 360-degree visual semantics"/>
+
+            <p class="figure-caption">
+              Overview of our framework to assess CLIP models’ understanding of 360-degree visual semantics.
+              Image <em>I</em><sup>&delta;</sup> is obtained by applying a horizontal circular shift of
+              <em>&delta;</em> pixels to <em>I</em> of size <em>H</em> &times; <em>W</em>.
+            </p>
+
+          </div>
+
+
+          <!-- Statistical Hypothesis Test -->
+
+          <div class="has-text-centered">
+            <div class="formula-box">
+
+              <strong>Statistical hypothesis test:</strong>
+
+              <br>
+
+              <em>H</em><sub>0,j</sub>:
+              |<em>s</em> − <em>s</em><sup>&delta;<sub>j</sub></sup>|
+              &ge; <em>&beta;</em>.
+
+            </div>
+          </div>
+
+
+          <!-- Stability Bound -->
+
+          <div class="has-text-centered">
+            <div class="formula-box">
+
+              <strong>Definition of the Stability Bound:</strong>
+
+              <br>
+
+              <em>&beta;</em> =
+              <em>Q</em><sub>3</sub> + 1.5 &times; IQR.
+
+            </div>
+          </div>
+
+
+          <!-- Finding -->
+
+          <p class="content has-text-centered highlight-finding">
+            <strong>Finding:</strong>
+            CLIP models lack a robust understanding of 360-degree visual semantics.
           </p>
+
         </div>
-
-        <div class="has-text-centered">
-          <div class="formula-box">
-            <strong>Statistical hypothesis test:</strong><br>
-            <em>H<sub>0</sub></em>: <em>s</em> − <em>s</em><sup>u</sup> &le; 0.
-          </div>
-        </div>
-
-        <p class="content has-text-centered highlight-finding">
-          <strong>Finding:</strong>
-          CLIP models can comprehend 360-degree textual semantics.
-        </p>
-
       </div>
     </div>
-  </div>
-</section>
-<!-- End Textual -->
+  </section>
+
+  <!-- End Visual Semantics -->
 
 
-<!-- Visual -->
-<section class="section section-light">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-fullwidth">
+  <!-- ========================================== -->
+  <!-- Improving Visual Semantics Using LoRA      -->
+  <!-- ========================================== -->
 
-        <h2 class="title is-3">Probing Understanding of 360-Degree Visual Semantics</h2>
+  <section class="section section-white">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-fullwidth">
 
-        <div class="project-figure has-text-centered">
-          <img src="static/images/framework_CLIP_swap_360_v4.png"
-               alt="Probing understanding of 360-degree visual semantics"/>
-          <p class="figure-caption">
-            Overview of our framework to assess CLIP models’ understanding of 360-degree visual semantics.
-            Image <em>I</em><sup>&delta;</sup> is obtained by applying a horizontal circular shift of
-            <em>&delta;</em> pixels to <em>I</em> of size <em>H</em> &times; <em>W</em>.
+          <h2 class="title is-3">
+            Improving Comprehension of 360-Degree Visual Semantics
+          </h2>
+
+
+          <div class="project-figure has-text-centered">
+
+            <img src="static/images/fine_tune_framework7.png"
+                 alt="Improving understanding of 360-degree visual semantics"/>
+
+            <p class="figure-caption">
+              Overview of the fine-tuning framework using LoRA.
+            </p>
+
+          </div>
+
+
+          <!-- Loss Function -->
+
+          <div class="has-text-centered">
+            <div class="formula-box">
+
+              <strong>Loss function:</strong>
+
+              <br>
+
+              <em>L</em><sub>FT</sub> =
+              <em>&lambda;</em> &middot;
+              <em>L</em><sub>charb</sub>(<em>s</em><sup>&Delta;</sup><sub>&theta;</sub>, <em>s</em><sub>&theta;</sub>)
+              + (1 − <em>&lambda;</em>) &middot;
+              <em>L</em><sub>charb</sub>(<em>s</em><sup>&Delta;</sup><sub>&theta;</sub>, <em>s</em>).
+
+            </div>
+          </div>
+
+
+          <!-- Finding -->
+
+          <p class="content has-text-centered highlight-finding">
+            <strong>Finding:</strong>
+            Fine-tuning that instills shift invariance can improve comprehension of 360-degree visual semantics, while incurring
+            a slight degradation in baseline performance, highlighting the trade-off inherent in adapting CLIP for 360-degree panoramas.
           </p>
+
         </div>
-
-        <div class="has-text-centered">
-          <div class="formula-box">
-            <strong>Statistical hypothesis test:</strong><br>
-            <em>H</em><sub>0,j</sub>: |<em>s</em> − <em>s</em><sup>&delta;<sub>j</sub></sup>| &ge; <em>&beta;</em>.
-          </div>
-        </div>
-
-        <div class="has-text-centered">
-          <div class="formula-box">
-            <strong>Definition of the Stability Bound:</strong><br>
-            <em>&beta;</em> = <em>Q</em><sub>3</sub> + 1.5 &times; IQR.
-          </div>
-        </div>
-
-        <p class="content has-text-centered highlight-finding">
-          <strong>Finding:</strong>
-          CLIP models lack a robust understanding of 360-degree visual semantics.
-        </p>
-
       </div>
     </div>
-  </div>
-</section>
-<!-- End Visual -->
+  </section>
+
+  <!-- End LoRA -->
 
 
-<!-- LoRA -->
-<section class="section section-white">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-fullwidth">
+  <!-- ========================================== -->
+  <!-- BibTeX Citation                            -->
+  <!-- ========================================== -->
 
-        <h2 class="title is-3">Improving Comprehension of 360-Degree Visual Semantics</h2>
+  <section class="section section-light" id="BibTeX">
+    <div class="container is-max-desktop content">
 
-        <div class="project-figure has-text-centered">
-          <img src="static/images/fine_tune_framework7.png"
-               alt="Improving understanding of 360-degree visual semantics"/>
-          <p class="figure-caption">
-            Overview of the fine-tuning framework using LoRA.
-          </p>
-        </div>
+      <h2 class="title">
+        BibTeX
+      </h2>
 
-        <div class="has-text-centered">
-          <div class="formula-box">
-            <strong>Loss function:</strong><br>
-            <em>L</em><sub>FT</sub> =
-            <em>&lambda;</em> &middot;
-            <em>L</em><sub>charb</sub>(<em>s</em><sup>&Delta;</sup><sub>&theta;</sub>, <em>s</em><sub>&theta;</sub>)
-            + (1 − <em>&lambda;</em>) &middot;
-            <em>L</em><sub>charb</sub>(<em>s</em><sup>&Delta;</sup><sub>&theta;</sub>, <em>s</em>).
-          </div>
-        </div>
-
-        <p class="content has-text-centered highlight-finding">
-          <strong>Finding:</strong>
-          Fine-tuning that instills shift invariance can improve comprehension of 360-degree visual semantics, while incurring
-          a slight degradation in baseline performance, highlighting the trade-off inherent in adapting CLIP for 360-degree panoramas.
-        </p>
-
-      </div>
-    </div>
-  </div>
-</section>
-<!-- End LoRA -->
-
-
-<!-- BibTeX citation -->
-<section class="section section-light" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@article{wang2026probing,
+      <pre><code>@article{wang2026probing,
   title={Probing CLIP's Comprehension of 360-Degree Textual and Visual Semantics},
   author={Wang, Hai and Yang, Xiaochen and Dong, Mingzhi and Xue, Jing-Hao},
   journal={arXiv preprint arXiv:2604.24642},
   year={2026}
 }</code></pre>
-  </div>
-</section>
-<!-- End BibTeX citation -->
+
+    </div>
+  </section>
+
+  <!-- End BibTeX Citation -->
 
 
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            This page was modified from the
-            <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">
-              Academic Project Page Template
-            </a>.
-            <br>
-            This website is licensed under a
-            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
-              Creative Commons Attribution-ShareAlike 4.0 International License
-            </a>.
-          </p>
+  <!-- ========================================== -->
+  <!-- Footer                                     -->
+  <!-- ========================================== -->
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+
+            <p>
+              This page was modified from the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                 target="_blank">
+                Academic Project Page Template
+              </a>.
+
+              <br>
+
+              This website is licensed under a
+              <a rel="license"
+                 href="http://creativecommons.org/licenses/by-sa/4.0/"
+                 target="_blank">
+                Creative Commons Attribution-ShareAlike 4.0 International License
+              </a>.
+            </p>
+
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</footer>
+  </footer>
+
+  <!-- End Footer -->
 
 </body>
 </html>
